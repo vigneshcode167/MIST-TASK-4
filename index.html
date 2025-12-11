@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MIST Movies — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    img[data-loaded="false"]{opacity:.25;transform:scale(1.03);transition:opacity .35s, transform .35s; will-change: opacity, transform}
+    img[data-loaded="true"]{opacity:1;transform:none}
+    .card-glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 to-slate-100 text-slate-800 min-h-screen">
+
+  <a class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white px-3 py-2 rounded shadow" href="#main">Skip to content</a>
+
+  <header class="sticky top-0 z-40 bg-white/70 backdrop-blur-sm border-b">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="MIST Movies home">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold">M</div>
+       <div>
+  <div class="font-semibold text-lg">MIST Movies</div>
+  <div class="text-xs text-slate-500 -mt-0.5 bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent">
+    Crafted by Vignesh
+  </div>
+</div>
+
+
+      </a>
+
+      <nav class="hidden md:flex gap-6 items-center" aria-label="Primary">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="movies.html" class="px-3 py-1 rounded hover:bg-slate-100 transition">Movies</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="movies.html" class="hidden md:inline-block px-4 py-2 bg-indigo-600 text-white rounded shadow hover:scale-[1.01] transition">Browse</a>
+        <button id="menuBtn" type="button" class="md:hidden p-2 rounded bg-slate-100" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t" aria-hidden="true">
+      <div class="px-4 py-3 flex flex-col gap-2">
+        <a href="index.html" class="py-2">Home</a>
+        <a href="movies.html" class="py-2">Movies</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container mx-auto px-4 py-12">
+    <section class="grid md:grid-cols-2 gap-8 items-center mb-12">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Movies by category — Hollywood, Indian, K-Drama, Anime</h1>
+        <p class="text-slate-600 mt-4 max-w-xl">Browse movies, explore categories, save your favourites, and view details instantly.
+        <div class="mt-6 flex gap-3">
+          <a href="movies.html" class="px-5 py-3 bg-indigo-600 text-white rounded shadow hover:bg-indigo-700 transition">Browse all movies</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="card-glass rounded-xl p-4 shadow-lg">
+          <img data-src="https://picsum.photos/seed/hero/1000/600" loading="lazy" decoding="async" data-loaded="false" alt="A collage of movie posters" class="w-full h-64 md:h-72 object-cover rounded-lg lazy shadow" />
+          <div class="mt-4">
+            <h3 class="font-semibold">Organized by category</h3>
+            <p class="text-sm text-slate-600 mt-1">This home shows category sections for quick browsing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10" aria-label="Categories">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-semibold">Hollywood</h2>
+        <a href="movies.html" class="text-sm text-indigo-600 hover:underline">See all →</a>
+      </div>
+      <div id="cat-Hollywood" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" aria-live="polite"></div>
+
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-semibold">Indian</h2>
+        <a href="movies.html" class="text-sm text-indigo-600 hover:underline">See all →</a>
+      </div>
+      <div id="cat-Indian" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" aria-live="polite"></div>
+
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-semibold">K-Drama</h2>
+        <a href="movies.html" class="text-sm text-indigo-600 hover:underline">See all →</a>
+      </div>
+      <div id="cat-K-Drama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" aria-live="polite"></div>
+
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-semibold">Anime</h2>
+        <a href="movies.html" class="text-sm text-indigo-600 hover:underline">See all →</a>
+      </div>
+      <div id="cat-Anime" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" aria-live="polite"></div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow-sm">
+      <h3 class="font-semibold">About</h3>
+      <p class="text-slate-600 mt-2">Each movie has a <code>category</code> field. The Movies page provides chips and search to filter by category, genre and text.</p>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t">
+    <div class="container mx-auto px-4 py-6 text-sm text-slate-500 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div>© <span id="yearHome"></span> MIST Movies</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', () => {
+        const nowHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!nowHidden));
+        menu.setAttribute('aria-hidden', String(nowHidden));
+      });
+    })();
+
+    (function () {
+      const img = document.querySelector('img.lazy[data-src]');
+      if(!img) return;
+      if ('IntersectionObserver' in window) {
+        const ob = new IntersectionObserver((entries, o) => {
+          entries.forEach(e => { if(e.isIntersecting){ img.src = img.dataset.src; img.onload = ()=> img.setAttribute('data-loaded','true'); o.unobserve(img); }} );
+        }, { rootMargin: '200px' });
+        ob.observe(img);
+      } else {
+        img.src = img.dataset.src; img.onload = ()=> img.setAttribute('data-loaded','true');
+      }
+    })();
+
+    document.getElementById('yearHome').textContent = new Date().getFullYear();
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MIST Movies — Movies</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    img[data-loaded="false"]{opacity:.25;transform:scale(1.03);transition:opacity .35s, transform .35s; will-change: opacity, transform}
+    img[data-loaded="true"]{opacity:1;transform:none}
+    .card-glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(6px); }
+    .modal-open { transform: scale(1); opacity: 1; }
+    .modal-closed { transform: scale(.97); opacity: 0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <header class="sticky top-0 z-40 bg-white/70 backdrop-blur-sm border-b">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="MIST Movies home">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold">M</div>
+        <div class="hidden sm:block">
+  <div class="font-semibold text-lg">MIST Movies</div>
+
+  <div class="text-xs text-slate-500 -mt-0.5 bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent">
+Crafted by Vignesh
+  </div>
+</div>
+
+      </a>
+
+      <nav class="hidden md:flex gap-6 items-center" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="movies.html" class="px-3 py-1 rounded bg-slate-100" aria-current="page">Movies</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="menuBtn2" type="button" class="md:hidden px-2 py-1 bg-slate-100 rounded" aria-controls="mobileMenu2" aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu2" class="hidden border-t" aria-hidden="true">
+      <div class="px-4 py-3 flex flex-col gap-2">
+        <a href="index.html" class="py-2">Home</a>
+        <a href="movies.html" class="py-2">Movies</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+    <section class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex gap-2 items-center w-full md:w-auto">
+        <div class="relative w-full md:w-72">
+          <svg class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="searchInput" class="pl-10 pr-10 py-2 w-full rounded border bg-white" placeholder="Search title or description..." aria-label="Search movies" />
+          <button id="clearSearch" type="button" class="absolute right-2 top-2.5 text-sm text-slate-500 hidden" aria-label="Clear search">✕</button>
+        </div>
+
+        <select id="genreSelect" class="px-3 py-2 border rounded bg-white" aria-label="Filter by genre">
+          <option value="all">All genres</option>
+        </select>
+
+        <select id="categorySelect" class="px-3 py-2 border rounded bg-white" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="hollywood">Hollywood</option>
+          <option value="indian">Indian</option>
+          <option value="k-drama">K-Drama</option>
+          <option value="anime">Anime</option>
+        </select>
+
+        <button id="viewFavs" type="button" class="px-3 py-2 bg-yellow-400 text-white rounded text-sm flex items-center gap-2" aria-pressed="false">
+          ★ Favorites <span id="favCount" class="bg-white text-yellow-400 px-2 py-0.5 rounded text-xs font-semibold">0</span>
+        </button>
+
+        <button id="clearFavs" type="button" class="px-3 py-2 border rounded text-sm">Clear favorites</button>
+      </div>
+
+      <div class="text-sm text-slate-600">Click a card to open details. Toggle ★ to favorite (saved locally).</div>
+    </section>
+
+    <section id="genreChips" class="mb-4 flex gap-2 flex-wrap" aria-label="Category chips" role="list"></section>
+
+    <section>
+      <div id="moviesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <div id="movieModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalCard" class="bg-white rounded-xl shadow-lg max-w-3xl w-full overflow-hidden transform transition-all duration-200 modal-closed" role="document">
+      <div class="p-4 flex justify-between items-start">
+        <h3 id="modalTitle" class="text-lg font-semibold"></h3>
+        <button id="modalClose" type="button" class="text-slate-500 hover:text-slate-800" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody" class="p-4 border-t"></div>
+      <div class="p-4 border-t text-right">
+        <button id="modalFav" type="button" class="px-3 py-1 border rounded text-sm">★ Favorite</button>
+        <button id="modalClose2" type="button" class="px-3 py-1 bg-indigo-600 text-white rounded ml-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t mt-10">
+    <div class="container mx-auto px-4 py-6 text-sm text-slate-500 flex flex-col md:flex-row justify-between">
+      <div>© <span id="yearMovies"></span> MIST Movies</div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function () {
+      const btn = document.getElementById('menuBtn2');
+      const menu = document.getElementById('mobileMenu2');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', () => {
+        const nowHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!nowHidden));
+        menu.setAttribute('aria-hidden', String(nowHidden));
+      });
+    })();
+
+    document.getElementById('yearMovies').textContent = new Date().getFullYear();
+
+    const searchInput = document.getElementById('searchInput'), clearSearch = document.getElementById('clearSearch');
+    searchInput?.addEventListener('input', ()=> clearSearch.classList.toggle('hidden', searchInput.value.trim()===''));
+    clearSearch?.addEventListener('click', ()=>{ searchInput.value=''; searchInput.dispatchEvent(new Event('input')); });
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
